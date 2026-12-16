@@ -5,7 +5,7 @@
   "Description": "Adjusts player nameplates base on current content. For example you can display raid positions (that are assigned automatically by listening to the chat), job icons, or names with job icons.\n\nReverse-engineering effort achieved by authors of JobIcons: haplo, daemitus, Loskh, wozaiha, without them this plugin would not be possible!",
   "InternalName": "WaynePartyIcons",
   "RepoUrl": "https://github.com/WayneXXDD/xivPartyIcons",
-  "Changelog": "獨立安裝版本。首次使用自動匯入原 Party Icons 設定。",
+  "Changelog": "移除升級教學、紅字公告及公告網路請求。保留既有姓名板及分工設定。",
   "Tags": [
     "UI"
   ]

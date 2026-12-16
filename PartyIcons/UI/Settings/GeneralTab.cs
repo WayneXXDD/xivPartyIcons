@@ -1,19 +1,14 @@
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
-using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Bindings.ImGui;
 using PartyIcons.UI.Utils;
-using System;
-using System.Diagnostics;
-using System.Net.Http;
 using System.Numerics;
 
 namespace PartyIcons.UI.Settings;
 
 public sealed class GeneralTab
 {
-    private readonly Notice _notice = new();
     private readonly FlashingText _flashingText = new();
 
     public void Draw()
@@ -55,75 +50,5 @@ public sealed class GeneralTab
         ImGui.SameLine();
         ImGui.Text("Display chat message when entering duty");
         ImGuiComponents.HelpMarker("Can be used to determine the duty type before fully loading in.");
-
-        ImGuiExt.Spacer(10);
-        if (ImGuiExt.ButtonEnabledWhen(ImGui.GetIO().KeyCtrl, "Show upgrade guide again")) {
-            UpgradeGuideTab.ForceRedisplay = true;
-        }
-        ImGuiExt.HoverTooltip("Hold Control to allow clicking");
-
-        _notice.DisplayNotice();
-    }
-}
-
-public sealed class Notice
-{
-    private string? _noticeString;
-    private string? _noticeUrl;
-
-    public Notice()
-    {
-        DownloadAndParseNotice();
-    }
-
-    private void DownloadAndParseNotice()
-    {
-        using var httpClient = new HttpClient();
-        try {
-            var strArray = httpClient.GetStringAsync("https://shdwp.github.io/ukraine/xiv_notice.txt").Result.Split('|');
-
-            if (strArray.Length > 0) {
-                _noticeString = strArray[0].Replace("\n", "\n\n");
-            }
-
-            if (strArray.Length < 2) {
-                return;
-            }
-
-            _noticeUrl = strArray[1];
-
-            if (!(_noticeUrl.StartsWith("http://") || _noticeUrl.StartsWith("https://"))) {
-                Service.Log.Warning($"Received invalid noticeUrl {_noticeUrl}, ignoring");
-                _noticeUrl = null;
-            }
-        }
-        catch (Exception) {
-            // ignored
-        }
-    }
-
-    public void DisplayNotice()
-    {
-        if (_noticeString == null)
-            return;
-
-        ImGui.Dummy(new Vector2(0.0f, 15f));
-
-        using var col = ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.DPSRed);
-
-        ImGui.TextWrapped(_noticeString);
-
-        if (_noticeUrl != null && ImGui.Button(_noticeUrl)) {
-            try {
-                Process.Start(new ProcessStartInfo
-                {
-                    FileName = _noticeUrl,
-                    UseShellExecute = true
-                });
-            }
-            catch (Exception) {
-                // ignored
-            }
-        }
     }
 }

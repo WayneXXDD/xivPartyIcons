@@ -29,11 +29,6 @@ public sealed class SettingsWindow : Window
 
     public override void Draw()
     {
-        if (!Plugin.Settings.SelectorsDialogComplete || UpgradeGuideTab.ForceRedisplay) {
-            UpgradeGuideTab.Draw();
-            return;
-        }
-
         using var tabBar = ImRaii.TabBar("##tabbar");
         if (tabBar) {
             var text = _flashingText.PushColor(Plugin.Settings.TestingMode);
