@@ -102,7 +102,7 @@ public sealed class ViewModeSetter
                 sb.Append("Entering ");
                 sb.Append(content.Name);
                 sb.Append(".");
-                Service.ChatGui.Print(sb.ToArray(), Service.PluginInterface.InternalName, 45);
+                Service.ChatGui.Print(sb.ToArray(), "PartyIcons", 45);
             }
 
             var memberType = content.ContentMemberType.RowId;
