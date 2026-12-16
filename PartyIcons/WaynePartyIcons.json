@@ -1,11 +1,11 @@
 {
-  "Author": "shdwp, Avaflow, abashby, nebel",
-  "Name": "Party Icons (Wayne)",
-  "Punchline": "Replace names with job icons, raid role positions and more!",
+  "Author": "WayneXXDD / shdwp, Avaflow, abashby, nebel",
+  "Name": "Party Icons",
+  "Punchline": "自訂職業優先順序與隊伍分工。請先停用官方 Party Icons。",
   "Description": "Adjusts player nameplates base on current content. For example you can display raid positions (that are assigned automatically by listening to the chat), job icons, or names with job icons.\n\nReverse-engineering effort achieved by authors of JobIcons: haplo, daemitus, Loskh, wozaiha, without them this plugin would not be possible!",
-  "InternalName": "PartyIcons",
+  "InternalName": "WaynePartyIcons",
   "RepoUrl": "https://github.com/WayneXXDD/xivPartyIcons",
-  "Changelog": "新增 Roles 職業分配優先順序。預設關閉，保留報位與固定分配。",
+  "Changelog": "獨立安裝版本。首次使用自動匯入原 Party Icons 設定。",
   "Tags": [
     "UI"
   ]

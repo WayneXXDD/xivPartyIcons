@@ -1,4 +1,6 @@
-﻿using Dalamud.Plugin;
+﻿using System;
+using System.Linq;
+using Dalamud.Plugin;
 using PartyIcons.Configuration;
 using PartyIcons.Runtime;
 using PartyIcons.Stylesheet;
@@ -24,6 +26,9 @@ public sealed class Plugin : IDalamudPlugin
 
     public Plugin(IDalamudPluginInterface pluginInterface)
     {
+        if (pluginInterface.InstalledPlugins.Any(x => x.InternalName == "PartyIcons" && x.IsLoaded))
+            throw new InvalidOperationException("Disable the official Party Icons before enabling this edition.");
+
         pluginInterface.Create<Service>();
 
         Settings = Settings.Load();

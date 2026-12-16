@@ -90,22 +90,33 @@ public class Settings : IPluginConfiguration
         StaticAssignments = configV1.StaticAssignments;
     }
 
+    internal static FileInfo SelectConfig(FileInfo own)
+    {
+        if (own.Exists || own.Directory == null) return own;
+        var legacy = new FileInfo(Path.Combine(own.Directory.FullName, "PartyIcons.json"));
+        return legacy.Exists ? legacy : own;
+    }
+
     public static Settings Load()
     {
         Settings? config = null;
 
         try {
-            var configFileInfo = Service.PluginInterface.ConfigFile;
+            var own = Service.PluginInterface.ConfigFile;
+            var configFileInfo = SelectConfig(own);
 
             if (configFileInfo.Exists) {
-                var reader = new StreamReader(configFileInfo.FullName);
-                var fileText = reader.ReadToEnd();
-                reader.Dispose();
+                var fileText = File.ReadAllText(configFileInfo.FullName);
 
                 var versionNumber = GetConfigFileVersion(fileText);
 
                 if (versionNumber == CurrentVersion) {
                     config = JsonConvert.DeserializeObject<Settings>(fileText);
+                    if (config != null && configFileInfo != own)
+                    {
+                        config.Save();
+                        Service.Log.Information("Imported original Party Icons settings.");
+                    }
                     Service.Log.Information($"Loaded configuration v{versionNumber} (current)");
                 }
                 else if (versionNumber == 1) {
