@@ -3,7 +3,7 @@
     "Author": "WayneXXDD / shdwp, Avaflow, abashby, nebel",
     "Name": "Party Icons",
     "InternalName": "WaynePartyIcons",
-    "AssemblyVersion": "1.2.3.9",
+    "AssemblyVersion": "1.2.3.10",
     "Description": "Adjusts player nameplates base on current content. For example you can display raid positions (that are assigned automatically by listening to the chat), job icons, or names with job icons.\n\nReverse-engineering effort achieved by authors of JobIcons: haplo, daemitus, Loskh, wozaiha, without them this plugin would not be possible!",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/WayneXXDD/xivPartyIcons",
@@ -16,10 +16,10 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "自訂職業優先順序與隊伍分工。請先停用官方 Party Icons。",
-    "Changelog": "Roles 改用五個職能欄及個別職業位置選單。保留既有分配與順位。",
+    "Changelog": "進入副本的聊天提示恢復原版 [PartyIcons] 前綴。",
     "AcceptsFeedback": true,
     "DownloadLinkInstall": "https://raw.githubusercontent.com/WayneXXDD/xivPartyIcons/plugin-repo/plugins/WaynePartyIcons/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/WayneXXDD/xivPartyIcons/plugin-repo/plugins/WaynePartyIcons/latest.zip",
-    "LastUpdate": 1797453218
+    "LastUpdate": 1797454077
   }
 ]
