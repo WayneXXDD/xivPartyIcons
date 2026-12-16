@@ -68,7 +68,7 @@ public sealed class RoleTracker : IDisposable
     public void Disable()
     {
         Service.ChatGui.ChatMessage -= OnChatMessage;
-        _partyStateTracker.OnPartyStateChange += OnPartyStateChange;
+        _partyStateTracker.OnPartyStateChange -= OnPartyStateChange;
     }
 
     public void Dispose()
@@ -145,6 +145,29 @@ public sealed class RoleTracker : IDisposable
     public void CalculateUnassignedPartyRoles()
     {
         ResetAssignments();
+
+        if (_configuration.UseJobPriority && JobPriority.Parse(_configuration.JobPriorityRows, out var rows, out _))
+        {
+            var roster = new List<JobPriority.Member>(8);
+            var fixedRoles = new Dictionary<string, RoleId>();
+            foreach (var member in Service.PartyList)
+            {
+                var id = PlayerId(member);
+                var group = member.ClassJob.RowId == 0 ? (GenericRole)uint.MaxValue
+                    : JobRoleExtensions.RoleFromByte(member.ClassJob.Value.Role);
+                roster.Add(new(id, (Job)member.ClassJob.RowId, group));
+                if (_configuration.StaticAssignments.Count > 0 &&
+                    _configuration.StaticAssignments.TryGetValue($"{member.Name}@{member.World.Value.Name}", out var slot))
+                    fixedRoles[id] = slot;
+            }
+            foreach (var pair in JobPriority.Assign(roster, _occupiedRoles, fixedRoles, rows))
+            {
+                _assignedRoles[pair.Key] = pair.Value;
+                _unassignedRoles.Remove(pair.Value);
+            }
+            OnAssignedRolesUpdated?.Invoke();
+            return;
+        }
 
         Service.Log.Verbose($"RoleTracker: Assigning current occupations ({_occupiedRoles.Count})");
 

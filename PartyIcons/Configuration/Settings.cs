@@ -26,6 +26,8 @@ public class Settings : IPluginConfiguration
     public bool UseContextMenu = false;
     public bool UseContextMenuStatic = false;
     public bool UseContextMenuSubmenu = true;
+    public bool UseJobPriority;
+    public string[] JobPriorityRows { get; set; } = Runtime.JobPriority.Defaults();
     public bool AssignFromChat = true;
     public bool UsePriorityIcons = true;
 

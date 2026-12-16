@@ -17,8 +17,8 @@ public sealed class ChatNameUpdater : IDisposable
     private readonly RoleTracker _roleTracker;
     private readonly PlayerStylesheet _stylesheet;
 
-    public ChatConfig PartyMode { get; set; }
-    public ChatConfig OthersMode { get; set; }
+    public ChatConfig PartyMode { get; set; } = new(ChatMode.GameDefault);
+    public ChatConfig OthersMode { get; set; } = new(ChatMode.GameDefault);
 
     public ChatNameUpdater(RoleTracker roleTracker, PlayerStylesheet stylesheet)
     {

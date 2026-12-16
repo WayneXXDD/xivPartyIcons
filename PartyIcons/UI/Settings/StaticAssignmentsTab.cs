@@ -14,6 +14,7 @@ namespace PartyIcons.UI.Settings;
 
 public sealed class StaticAssignmentsTab
 {
+    private readonly JobPriorityEditor _priority = new();
     private string _occupationNewName = "Character Name@World";
     private RoleId _occupationNewRole = RoleId.Undefined;
 
@@ -21,6 +22,8 @@ public sealed class StaticAssignmentsTab
     {
         ImGui.Dummy(new Vector2(0, 2f));
         
+        _priority.Draw();
+        ImGui.Separator();
         var easternNamingConvention = Plugin.Settings.EasternNamingConvention;
 
         if (ImGui.Checkbox("##easteannaming", ref easternNamingConvention))
